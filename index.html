@@ -213,7 +213,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 (() => {
   const days = document.getElementById('days'), out = document.getElementById('booked');
   const now = new Date(), times = ['8 am', '11 am', '3 pm'], list = [];
-  for (let i = 1; list.length < 3; i++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); if (d.getDay()) list.push(d); }
+  for (let i = 1; list.length < 3; i++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); if (d.getDay() && !['12-25', '1-1'].includes((d.getMonth() + 1) + '-' + d.getDate())) list.push(d); }
   days.innerHTML = list.map((d, i) => {
     const name = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     const slots = (d.getDay() === 6 ? ['8 am', '10 am', '12 pm'] : times).map((t, j) => `<div class="pick"><input type="radio" name="slot" id="t${i}${j}" value="${name} at ${t}"${i + j ? '' : ' checked'}><label for="t${i}${j}">${t}</label></div>`).join('');
